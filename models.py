@@ -79,7 +79,8 @@ class Record:
 
     def __str__(self):
         phones = "; ".join(p.value for p in self.phones) if self.phones else "—"
-        return f"Contact name: {self.name.value}, phones: {phones}"
+        birthday = self.birthday.value if self.birthday else "—"
+        return f"Contact name: {self.name.value}, birthday: {birthday}, phones: {phones}"
 
 
 class AddressBook(UserDict):
